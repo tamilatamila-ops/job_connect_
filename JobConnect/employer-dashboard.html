@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Dashboard - JobPortal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="index.html"><h1>JobPortal</h1></a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="jobs.html">Browse Jobs</a>
+                <a href="#" onclick="showCompanyProfile()">Company Profile</a>
+                <a href="#" onclick="localStorage.removeItem('jobportal_user'); window.location.href='login.html';">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Welcome, <span id="company-name">Employer</span>!</h1>
+                <p>Manage your job postings and find the best candidates</p>
+                <button onclick="showPostJobModal()" class="btn btn-primary">Post New Job</button>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3 id="active-jobs-count">0</h3>
+                    <p>Active Jobs</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="total-applications">0</h3>
+                    <p>Total Applications</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="pending-applications">0</h3>
+                    <p>Pending Review</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="hired-candidates">0</h3>
+                    <p>Hired Candidates</p>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-main">
+                    <!-- Posted Jobs -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h2>Your Job Postings</h2>
+                            <div class="filter-tabs">
+                                <button class="tab-btn active" onclick="filterJobs('all')">All</button>
+                                <button class="tab-btn" onclick="filterJobs('active')">Active</button>
+                                <button class="tab-btn" onclick="filterJobs('inactive')">Inactive</button>
+                                <button class="tab-btn" onclick="filterJobs('closed')">Closed</button>
+                            </div>
+                        </div>
+                        <div class="jobs-management" id="employer-jobs">
+                            <!-- Employer jobs will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Recent Applications -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h2>Recent Applications</h2>
+                            <a href="#" onclick="showAllApplications()" class="btn btn-secondary">View All</a>
+                        </div>
+                        <div class="applications-list" id="recent-applications">
+                            <!-- Recent applications will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-sidebar">
+                    <!-- Company Profile -->
+                    <div class="sidebar-card">
+                        <h3>Company Profile</h3>
+                        <div class="company-info">
+                            <img id="company-logo" src="" alt="Company Logo" class="company-logo-small">
+                            <div class="company-details">
+                                <h4 id="sidebar-company-name">Company Name</h4>
+                                <p id="sidebar-company-location">Location</p>
+                            </div>
+                        </div>
+                        <button onclick="showCompanyProfile()" class="btn btn-primary btn-small">Edit Profile</button>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="sidebar-card">
+                        <h3>Quick Actions</h3>
+                        <ul class="action-list">
+                            <li><a href="#" onclick="showPostJobModal()">Post New Job</a></li>
+                            <li><a href="#" onclick="showAllApplications()">Review Applications</a></li>
+                            <li><a href="#" onclick="showCompanyProfile()">Update Company Profile</a></li>
+                            <li><a href="#" onclick="showJobAnalytics()">View Analytics</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Hiring Tips -->
+                    <div class="sidebar-card">
+                        <h3>Hiring Tips</h3>
+                        <ul class="tips-list">
+                            <li>Write clear job descriptions</li>
+                            <li>Respond to applications quickly</li>
+                            <li>Keep your company profile updated</li>
+                            <li>Use relevant keywords in job posts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Post Job Modal -->
+    <div id="post-job-modal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Post New Job</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="post-job-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="job-title">Job Title</label>
+                    <input type="text" id="job-title" name="title" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="job-category">Category</label>
+                        <select id="job-category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="technology">Technology</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="finance">Finance</option>
+                            <option value="education">Education</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="sales">Sales</option>
+                            <option value="design">Design</option>
+                            <option value="engineering">Engineering</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="job-type">Job Type</label>
+                        <select id="job-type" name="job_type" required>
+                            <option value="full-time">Full Time</option>
+                            <option value="part-time">Part Time</option>
+                            <option value="contract">Contract</option>
+                            <option value="internship">Internship</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="job-location">Location</label>
+                        <input type="text" id="job-location" name="location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="job-salary">Salary Range</label>
+                        <input type="text" id="job-salary" name="salary" placeholder="e.g., $50,000 - $70,000">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="job-description">Job Description</label>
+                    <textarea id="job-description" name="description" rows="6" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="job-requirements">Requirements</label>
+                    <textarea id="job-requirements" name="requirements" rows="4" required></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('post-job-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Post Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

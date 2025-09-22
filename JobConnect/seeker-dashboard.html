@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker Dashboard - JobPortal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="index.html"><h1>JobPortal</h1></a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="jobs.html">Browse Jobs</a>
+                <a href="profile.html">Profile</a>
+                <a href="#" onclick="localStorage.removeItem('jobportal_user'); window.location.href='login.html';">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Welcome back, <span id="user-name">Job Seeker</span>!</h1>
+                <p>Manage your job search and track your applications</p>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3 id="applied-jobs-count">0</h3>
+                    <p>Applications Sent</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="saved-jobs-count">0</h3>
+                    <p>Saved Jobs</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="profile-views">0</h3>
+                    <p>Profile Views</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="interviews-scheduled">0</h3>
+                    <p>Interviews</p>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-main">
+                    <!-- Recent Applications -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h2>Recent Applications</h2>
+                            <a href="#" onclick="showAllApplications()" class="btn btn-secondary">View All</a>
+                        </div>
+                        <div class="applications-list" id="recent-applications">
+                            <!-- Applications will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Recommended Jobs -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h2>Recommended Jobs</h2>
+                            <a href="jobs.html" class="btn btn-secondary">Browse All</a>
+                        </div>
+                        <div class="jobs-grid" id="recommended-jobs">
+                            <!-- Recommended jobs will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Saved Jobs -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h2>Saved Jobs</h2>
+                            <a href="#" onclick="showAllSavedJobs()" class="btn btn-secondary">View All</a>
+                        </div>
+                        <div class="jobs-grid" id="saved-jobs">
+                            <!-- Saved jobs will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-sidebar">
+                    <!-- Profile Completion -->
+                    <div class="sidebar-card">
+                        <h3>Profile Completion</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="profile-progress" style="width: 60%;"></div>
+                        </div>
+                        <p><span id="profile-percentage">60</span>% Complete</p>
+                        <a href="profile.html" class="btn btn-primary btn-small">Complete Profile</a>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="sidebar-card">
+                        <h3>Quick Actions</h3>
+                        <ul class="action-list">
+                            <li><a href="profile.html">Update Profile</a></li>
+                            <li><a href="profile.html#resume">Upload Resume</a></li>
+                            <li><a href="jobs.html">Search Jobs</a></li>
+                            <li><a href="#" onclick="showApplicationStatus()">Application Status</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Job Alerts -->
+                    <div class="sidebar-card">
+                        <h3>Job Alerts</h3>
+                        <p>Get notified about new jobs matching your preferences</p>
+                        <button onclick="setupJobAlerts()" class="btn btn-primary btn-small">Setup Alerts</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Status Modal -->
+    <div id="application-status-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Application Status</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="all-applications">
+                    <!-- All applications will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

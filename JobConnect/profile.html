@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - JobPortal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="index.html"><h1>JobPortal</h1></a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="jobs.html">Browse Jobs</a>
+                <a href="seeker-dashboard.html">Dashboard</a>
+                <a href="#" onclick="localStorage.removeItem('jobportal_user'); window.location.href='login.html';">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-header">
+                <h1>My Profile</h1>
+                <p>Keep your profile updated to attract the right opportunities</p>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-sidebar">
+                    <div class="profile-nav">
+                        <ul>
+                            <li><a href="#personal-info" class="active" onclick="showProfileTab('personal-info')">Personal Information</a></li>
+                            <li><a href="#resume" onclick="showProfileTab('resume')">Resume & Documents</a></li>
+                            <li><a href="#experience" onclick="showProfileTab('experience')">Experience</a></li>
+                            <li><a href="#education" onclick="showProfileTab('education')">Education</a></li>
+                            <li><a href="#skills" onclick="showProfileTab('skills')">Skills</a></li>
+                            <li><a href="#preferences" onclick="showProfileTab('preferences')">Job Preferences</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="profile-main">
+                    <!-- Personal Information -->
+                    <div id="personal-info" class="profile-tab active">
+                        <h2>Personal Information</h2>
+                        <form id="personal-info-form" class="profile-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="first-name">First Name</label>
+                                    <input type="text" id="first-name" name="first_name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="last-name">Last Name</label>
+                                    <input type="text" id="last-name" name="last_name" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required readonly>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone">
+                                </div>
+                                <div class="form-group">
+                                    <label for="location">Location</label>
+                                    <input type="text" id="location" name="location">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="summary">Professional Summary</label>
+                                <textarea id="summary" name="summary" rows="4" placeholder="Brief description of your professional background and career goals..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <!-- Resume & Documents -->
+                    <div id="resume" class="profile-tab">
+                        <h2>Resume & Documents</h2>
+                        <div class="resume-section">
+                            <div class="upload-area" id="resume-upload-area">
+                                <input type="file" id="resume-file" accept=".pdf,.doc,.docx" style="display: none;">
+                                <div class="upload-content">
+                                    <div class="upload-icon">📄</div>
+                                    <h3>Upload Your Resume</h3>
+                                    <p>Upload your resume in PDF, DOC, or DOCX format</p>
+                                    <button type="button" onclick="document.getElementById('resume-file').click()" class="btn btn-primary">Choose File</button>
+                                </div>
+                            </div>
+                            
+                            <div id="current-resume" style="display: none;">
+                                <h3>Current Resume</h3>
+                                <div class="resume-preview">
+                                    <div class="file-info">
+                                        <span id="resume-name">resume.pdf</span>
+                                        <span id="resume-size">2.5 MB</span>
+                                    </div>
+                                    <div class="file-actions">
+                                        <button onclick="viewResume()" class="btn btn-secondary">View</button>
+                                        <button onclick="deleteResume()" class="btn btn-danger">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <div id="experience" class="profile-tab">
+                        <h2>Work Experience</h2>
+                        <div class="experience-list" id="experience-list">
+                            <!-- Experience items will be loaded here -->
+                        </div>
+                        <button onclick="addExperience()" class="btn btn-secondary">Add Experience</button>
+                    </div>
+
+                    <!-- Education -->
+                    <div id="education" class="profile-tab">
+                        <h2>Education</h2>
+                        <div class="education-list" id="education-list">
+                            <!-- Education items will be loaded here -->
+                        </div>
+                        <button onclick="addEducation()" class="btn btn-secondary">Add Education</button>
+                    </div>
+
+                    <!-- Skills -->
+                    <div id="skills" class="profile-tab">
+                        <h2>Skills</h2>
+                        <div class="skills-section">
+                            <div class="form-group">
+                                <label for="skill-input">Add Skill</label>
+                                <div class="skill-input-group">
+                                    <input type="text" id="skill-input" placeholder="Enter a skill">
+                                    <button onclick="addSkill()" class="btn btn-primary">Add</button>
+                                </div>
+                            </div>
+                            
+                            <div class="skills-list" id="skills-list">
+                                <!-- Skills will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Job Preferences -->
+                    <div id="preferences" class="profile-tab">
+                        <h2>Job Preferences</h2>
+                        <form id="preferences-form" class="profile-form">
+                            <div class="form-group">
+                                <label for="preferred-categories">Preferred Job Categories</label>
+                                <select id="preferred-categories" name="categories[]" multiple>
+                                    <option value="technology">Technology</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="finance">Finance</option>
+                                    <option value="education">Education</option>
+                                    <option value="marketing">Marketing</option>
+                                    <option value="sales">Sales</option>
+                                    <option value="design">Design</option>
+                                    <option value="engineering">Engineering</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="preferred-location">Preferred Location</label>
+                                    <input type="text" id="preferred-location" name="location">
+                                </div>
+                                <div class="form-group">
+                                    <label for="job-type-preference">Job Type</label>
+                                    <select id="job-type-preference" name="job_type">
+                                        <option value="">Any</option>
+                                        <option value="full-time">Full Time</option>
+                                        <option value="part-time">Part Time</option>
+                                        <option value="contract">Contract</option>
+                                        <option value="internship">Internship</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="salary-expectation">Salary Expectation</label>
+                                    <input type="text" id="salary-expectation" name="salary" placeholder="e.g., $50,000 - $70,000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="remote-preference">Remote Work</label>
+                                    <select id="remote-preference" name="remote">
+                                        <option value="any">Any</option>
+                                        <option value="remote">Remote Only</option>
+                                        <option value="hybrid">Hybrid</option>
+                                        <option value="onsite">On-site Only</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="job-alerts" name="job_alerts">
+                                    Send me email alerts for jobs matching my preferences
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Save Preferences</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

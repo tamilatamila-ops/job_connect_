@@ -1,0 +1,140 @@
+To Build a Job Portal Platform
+
+I want to build a Job Portal Platform (like a mini Naukri/Indeed) using:
+
+Frontend: HTML, CSS, JavaScript
+
+Backend: PHP (run on XAMPP)
+
+Database: MySQL (via phpMyAdmin)
+
+Editor: VS Code
+
+🔹 Project Structure
+job-portal/
+│── index.html             → Homepage (featured jobs, login/register)
+│── login.html             → Login form
+│── register.html          → Register (Job Seeker/Employer)
+│── jobs.html              → Job Listings (search + filter)
+│── job-details.html       → Detailed job description + Apply
+│── seeker-dashboard.html  → Job Seeker Dashboard
+│── employer-dashboard.html→ Employer Dashboard
+│── admin-dashboard.html   → Admin Panel
+│── profile.html           → Job Seeker Profile (resume upload)
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── script.js
+│
+├── php/
+│   ├── db_connect.php      → Database connection
+│   ├── register.php        → User registration
+│   ├── login.php           → User login
+│   ├── post_job.php        → Employer posts jobs
+│   ├── apply_job.php       → Job seeker applies
+│   ├── manage_jobs.php     → Employer manage jobs
+│   └── admin_actions.php   → Admin controls
+│
+├── uploads/
+│   └── resumes/            → Store uploaded resumes
+│
+└── database/
+    └── jobportal.sql       → Database schema
+
+🔹 Pages to Create
+
+index.html → Homepage (intro, featured jobs, companies, login/register buttons)
+
+login.html → Login form (Job Seeker/Employer/Admin)
+
+register.html → Register form (with role selection: seeker/employer)
+
+jobs.html → Job listings (with search & filter by location, category, salary)
+
+job-details.html → Job info + Apply button
+
+seeker-dashboard.html → Job Seeker Dashboard (profile, applied jobs, saved jobs)
+
+employer-dashboard.html → Employer Dashboard (post job, view applicants, manage jobs)
+
+admin-dashboard.html → Admin Panel (manage users, jobs, companies)
+
+profile.html → Seeker Profile (resume upload, personal info)
+
+🔹 Database Design (MySQL)
+
+Create database: jobportal
+
+Tables:
+
+users → (id, name, email, password, role [seeker/employer/admin])
+
+companies → (id, name, description, logo, employer_id)
+
+jobs → (id, title, description, location, salary, company_id, posted_date)
+
+applications → (id, job_id, seeker_id, resume, status)
+
+🔹 Features
+
+Job Seekers:
+
+Register/Login
+
+Build profile & upload resume
+
+Browse/search/filter jobs
+
+Apply to jobs & track applications
+
+Save jobs
+
+Employers:
+
+Register/Login
+
+Create & manage company profile
+
+Post/manage job listings
+
+View applicants & download resumes
+
+Shortlist/reject candidates
+
+Admin:
+
+Manage users (seeker + employer)
+
+Approve/reject jobs
+
+Monitor reports & analytics
+
+🔹 Build Steps
+
+Create all HTML pages with basic structure.
+
+Style with CSS (style.css) → responsive layout.
+
+Add JavaScript (script.js) → job search, filters, interactivity.
+
+Set up MySQL DB (jobportal.sql) in phpMyAdmin.
+
+Write db_connect.php to connect frontend forms with database.
+
+Implement PHP files:
+
+register.php → Insert new users
+
+login.php → Authenticate & redirect (seeker/employer/admin)
+
+post_job.php → Employer posts job
+
+apply_job.php → Seeker applies
+
+admin_actions.php → Admin manages jobs/users
+
+Run the project on XAMPP → place in htdocs/job-portal/.
+
+Access via browser → http://localhost/job-portal/.

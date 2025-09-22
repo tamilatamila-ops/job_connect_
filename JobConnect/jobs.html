@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs - JobPortal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="index.html"><h1>JobPortal</h1></a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="jobs.html" class="active">Jobs</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Search & Filter Section -->
+    <section class="jobs-search">
+        <div class="container">
+            <h1>Find Your Perfect Job</h1>
+            
+            <div class="search-filters">
+                <div class="search-row">
+                    <div class="search-group">
+                        <input type="text" id="job-keyword" placeholder="Job title, keywords, or company">
+                    </div>
+                    <div class="search-group">
+                        <input type="text" id="job-location" placeholder="Location">
+                    </div>
+                    <div class="search-group">
+                        <select id="job-category">
+                            <option value="">All Categories</option>
+                            <option value="technology">Technology</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="finance">Finance</option>
+                            <option value="education">Education</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="sales">Sales</option>
+                            <option value="design">Design</option>
+                            <option value="engineering">Engineering</option>
+                        </select>
+                    </div>
+                    <button onclick="searchJobs()" class="btn btn-primary">Search</button>
+                </div>
+                
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <select id="job-type">
+                            <option value="">Job Type</option>
+                            <option value="full-time">Full Time</option>
+                            <option value="part-time">Part Time</option>
+                            <option value="contract">Contract</option>
+                            <option value="internship">Internship</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="salary-range">
+                            <option value="">Salary Range</option>
+                            <option value="0-30000">$0 - $30,000</option>
+                            <option value="30000-50000">$30,000 - $50,000</option>
+                            <option value="50000-75000">$50,000 - $75,000</option>
+                            <option value="75000-100000">$75,000 - $100,000</option>
+                            <option value="100000+">$100,000+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="sort-by">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="salary-high">Highest Salary</option>
+                            <option value="salary-low">Lowest Salary</option>
+                        </select>
+                    </div>
+                    <button onclick="clearFilters()" class="btn btn-secondary">Clear Filters</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Listing -->
+    <section class="jobs-listing">
+        <div class="container">
+            <div class="jobs-content">
+                <div class="jobs-sidebar">
+                    <div class="filter-card">
+                        <h3>Filter Jobs</h3>
+                        
+                        <div class="filter-section">
+                            <h4>Experience Level</h4>
+                            <label><input type="checkbox" value="entry"> Entry Level</label>
+                            <label><input type="checkbox" value="mid"> Mid Level</label>
+                            <label><input type="checkbox" value="senior"> Senior Level</label>
+                        </div>
+                        
+                        <div class="filter-section">
+                            <h4>Company Size</h4>
+                            <label><input type="checkbox" value="startup"> Startup (1-50)</label>
+                            <label><input type="checkbox" value="medium"> Medium (51-200)</label>
+                            <label><input type="checkbox" value="large"> Large (200+)</label>
+                        </div>
+                        
+                        <div class="filter-section">
+                            <h4>Remote Options</h4>
+                            <label><input type="checkbox" value="remote"> Remote</label>
+                            <label><input type="checkbox" value="hybrid"> Hybrid</label>
+                            <label><input type="checkbox" value="onsite"> On-site</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="jobs-main">
+                    <div class="jobs-header">
+                        <div class="results-info">
+                            <span id="jobs-count">Loading jobs...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="jobs-list" id="jobs-list">
+                        <!-- Jobs will be loaded here -->
+                    </div>
+                    
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

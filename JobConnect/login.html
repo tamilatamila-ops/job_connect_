@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - JobPortal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="index.html"><h1>JobPortal</h1></a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="jobs.html">Jobs</a>
+                <a href="register.html">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Login Form -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-form">
+                    <h2>Login to Your Account</h2>
+                    
+                    <div id="login-message" class="message" style="display: none;"></div>
+                    
+                    <form id="login-form" autocomplete="off">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="role">Login As</label>
+                            <select id="role" name="role" required>
+                                <option value="">Select Role</option>
+                                <option value="seeker">Job Seeker</option>
+                                <option value="employer">Employer</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full">Login</button>
+                    </form>
+                    
+                    <div class="auth-links">
+                        <p>Don't have an account? <a href="register.html">Register here</a></p>
+                    </div>
+                </div>
+                
+                <div class="auth-info">
+                    <h3>Welcome Back!</h3>
+                    <p>Sign in to access your personalized job portal experience.</p>
+                    <ul>
+                        <li>✓ Access your dashboard</li>
+                        <li>✓ Apply to jobs instantly</li>
+                        <li>✓ Track your applications</li>
+                        <li>✓ Save jobs for later</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

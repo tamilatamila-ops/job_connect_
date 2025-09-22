@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - JobPortal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="index.html"><h1>JobPortal</h1></a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="jobs.html">Jobs</a>
+                <a href="login.html">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Register Form -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-form">
+                    <h2>Create Your Account</h2>
+                    
+                    <div id="register-message" class="message" style="display: none;"></div>
+                    
+                    <form id="register-form" autocomplete="off">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required minlength="6">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirm_password">Confirm Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="role">I am a</label>
+                            <select id="role" name="role" required onchange="toggleCompanyFields()">
+                                <option value="">Select Role</option>
+                                <option value="seeker">Job Seeker</option>
+                                <option value="employer">Employer</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Company fields for employers -->
+                        <div id="company-fields" style="display: none;">
+                            <div class="form-group">
+                                <label for="company_name">Company Name</label>
+                                <input type="text" id="company_name" name="company_name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="company_description">Company Description</label>
+                                <textarea id="company_description" name="company_description" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="company_location">Company Location</label>
+                                <input type="text" id="company_location" name="company_location">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="company_website">Company Website</label>
+                                <input type="url" id="company_website" name="company_website">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                    </form>
+                    
+                    <div class="auth-links">
+                        <p>Already have an account? <a href="login.html">Login here</a></p>
+                    </div>
+                </div>
+                
+                <div class="auth-info">
+                    <h3>Join JobPortal Today!</h3>
+                    <p>Create your account and unlock amazing career opportunities.</p>
+                    <div class="role-benefits">
+                        <div class="benefit-section">
+                            <h4>Job Seekers</h4>
+                            <ul>
+                                <li>✓ Browse thousands of jobs</li>
+                                <li>✓ Create your professional profile</li>
+                                <li>✓ Apply with one click</li>
+                                <li>✓ Track application status</li>
+                            </ul>
+                        </div>
+                        <div class="benefit-section">
+                            <h4>Employers</h4>
+                            <ul>
+                                <li>✓ Post unlimited jobs</li>
+                                <li>✓ Access qualified candidates</li>
+                                <li>✓ Manage applications easily</li>
+                                <li>✓ Build your company profile</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
